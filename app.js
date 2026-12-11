@@ -445,12 +445,13 @@
   function formatAnswer(question, id) {
     if (!id || id === "-") return "Not Attempted";
     var opt = getOptionById(question, id);
-    return opt ? (opt.id + ". " + opt.text) : id;
+    return opt ? (opt.id + ". " + String(opt.text).replace(/<br\s*\/?>/gi, "\n")) : id;
   }
 
   function escapeMathHtml(text) {
     if (!text) return "";
     var s = String(text).replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    s = s.replace(/&lt;br\s*\/?&gt;/gi, "<br>");
     s = s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
     s = s.replace(/\n/g, "<br>");
     return s;
@@ -1333,6 +1334,7 @@
 
   function pdfPlainText(value) {
     var src = String(value == null ? "" : value)
+      .replace(/<br\s*\/?>/gi, " ")
       .replace(/\$\$/g, " ")
       .replace(/\$/g, "");
     var i = 0;
